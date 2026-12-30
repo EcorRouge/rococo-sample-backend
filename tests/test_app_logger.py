@@ -17,6 +17,7 @@ class TestGetLogLevel:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         result = _get_log_level()
 
@@ -29,6 +30,7 @@ class TestGetLogLevel:
 
         mock_config.APP_ENV = 'production'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         result = _get_log_level()
 
@@ -115,7 +117,8 @@ class TestGetRollbarHandler:
         """Test get_rollbar_handler creates handler."""
         from common.app_logger import get_rollbar_handler
 
-        mock_config.LOGLEVEL = 'WARNING'
+        mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         mock_handler = MagicMock()
         mock_handler_class.return_value = mock_handler
@@ -123,6 +126,7 @@ class TestGetRollbarHandler:
         result = get_rollbar_handler()
 
         assert result == mock_handler
+        mock_handler.setLevel.assert_called_once_with(logging.WARNING)
 
 
 class TestCreateLogger:
@@ -136,6 +140,7 @@ class TestCreateLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         logger = create_logger('test_logger')
 
@@ -149,6 +154,7 @@ class TestCreateLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         logger = create_logger('test_logger')
 
@@ -163,6 +169,7 @@ class TestCreateLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         logger = create_logger('test_logger')
 
@@ -180,6 +187,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         logger = get_logger('test')
 
@@ -193,6 +201,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         logger1 = get_logger('test1')
         logger2 = get_logger('test2')
@@ -222,6 +231,7 @@ class TestRollbarIntegration:
             mock_config.ROLLBAR_ACCESS_TOKEN = 'test-token'
             mock_config.APP_ENV = 'test'
             mock_config.LOGLEVEL = 'INFO'
+            mock_config.ROLLBAR_LEVEL = 'WARN'
 
             with patch('common.app_config.config', mock_config):
                 # Now import the module - this will execute the module-level code
@@ -249,6 +259,7 @@ class TestRollbarIntegration:
             mock_config.ROLLBAR_ACCESS_TOKEN = 'test-token'
             mock_config.APP_ENV = 'test'
             mock_config.LOGLEVEL = 'INFO'
+            mock_config.ROLLBAR_LEVEL = 'WARN'
 
             with patch('common.app_config.config', mock_config):
                 # Import the module when it's not already loaded

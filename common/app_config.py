@@ -19,6 +19,7 @@ class Config(BaseConfig):
     DEBUG: bool = Field(env='DEBUG', default=False)
     TESTING: bool = Field(env='TESTING', default=False)
     LOGLEVEL: str = Field(env='LOGLEVEL', default='INFO')
+    ROLLBAR_LEVEL: str = Field(env='ROLLBAR_LEVEL', default='WARN')
 
     ACCESS_TOKEN_EXPIRE: int = Field(env='ACCESS_TOKEN_EXPIRE', default=3600)
     RESET_TOKEN_EXPIRE: int = Field(env='ACCESS_TOKEN_EXPIRE', default=60*60*24*3)  # 3 days
