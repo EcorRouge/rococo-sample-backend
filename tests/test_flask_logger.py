@@ -18,6 +18,7 @@ class TestGetLogLevel:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         result = _get_log_level()
 
@@ -30,6 +31,7 @@ class TestGetLogLevel:
 
         mock_config.APP_ENV = 'production'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
 
         result = _get_log_level()
 
@@ -162,7 +164,7 @@ class TestGetRollbarHandler:
         """Test that get_rollbar_handler creates RollbarHandler."""
         from logger import get_rollbar_handler
 
-        mock_config.LOGLEVEL = 'WARNING'
+        mock_config.ROLLBAR_LEVEL = 'WARNING'
         mock_config.ROLLBAR_ACCESS_TOKEN = 'test_token'
         mock_config.APP_ENV = 'production'
 
@@ -183,7 +185,8 @@ class TestGetRollbarHandler:
         """Test that get_rollbar_handler sets log level."""
         from logger import get_rollbar_handler
 
-        mock_config.LOGLEVEL = 'ERROR'
+        mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'ERROR'
         mock_config.ROLLBAR_ACCESS_TOKEN = 'test_token'
         mock_config.APP_ENV = 'production'
 
@@ -205,6 +208,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
         mock_config.ROLLBAR_ACCESS_TOKEN = None
 
         logger = get_logger('test_logger')
@@ -219,6 +223,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
         mock_config.ROLLBAR_ACCESS_TOKEN = None
 
         logger = get_logger('test_logger')
@@ -233,6 +238,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
         mock_config.ROLLBAR_ACCESS_TOKEN = None
 
         logger = get_logger('test_logger')
@@ -246,6 +252,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
         mock_config.ROLLBAR_ACCESS_TOKEN = None
 
         logger = get_logger('test_logger')
@@ -260,6 +267,7 @@ class TestGetLogger:
 
         mock_config.APP_ENV = 'development'
         mock_config.LOGLEVEL = 'INFO'
+        mock_config.ROLLBAR_LEVEL = 'WARN'
         mock_config.ROLLBAR_ACCESS_TOKEN = None
 
         logger = get_logger('test_logger')
@@ -299,6 +307,7 @@ class TestRollbarIntegration:
             def __init__(self):
                 self.APP_ENV = 'production'
                 self.LOGLEVEL = 'INFO'
+                self.ROLLBAR_LEVEL = 'WARN'
                 self._token = 'test-token'
 
             @property
@@ -340,6 +349,7 @@ class TestRollbarIntegration:
             def __init__(self):
                 self.APP_ENV = 'production'
                 self.LOGLEVEL = 'INFO'
+                self.ROLLBAR_LEVEL = 'WARN'
                 self._token = 'test-token'
 
             @property
@@ -374,6 +384,7 @@ class TestRollbarIntegration:
                 self._rollbar_token = 'test-rollbar-token'
                 self.APP_ENV = 'production'
                 self.LOGLEVEL = 'INFO'
+                self.ROLLBAR_LEVEL = 'WARN'
 
             @property
             def ROLLBAR_ACCESS_TOKEN(self):

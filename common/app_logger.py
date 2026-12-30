@@ -47,7 +47,7 @@ def get_console_handler():
 
 
 def get_rollbar_handler():
-    loglevel = getattr(logging, config.LOGLEVEL, 'WARN')
+    loglevel = getattr(logging, config.ROLLBAR_LEVEL, logging.WARNING)
     rollbar_handler = RollbarHandler(access_token=ROLLBAR_ACCESS_TOKEN, environment=ROLLBAR_ENVIRONMENT)
     rollbar_handler.setLevel(loglevel)
     return rollbar_handler
